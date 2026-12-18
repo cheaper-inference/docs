@@ -8,6 +8,7 @@ Start with the [live pricing API](docs/pricing.md). It returns current model pri
 
 | Task | Guide |
 | --- | --- |
+| Test chat, streaming and tools before paying | [Check free benchmark availability and run a test](docs/agent-benchmark.md) |
 | Send a request in curl, Python or Node.js | [Chat Completions, Responses and Messages](docs/integrations.md) |
 | Move an existing app to Cheaper Inference | [Model matching, rollout and rollback](docs/migration.md) |
 | Estimate spend or require a minimum discount | [Pricing, billing units and price ceilings](docs/pricing.md) |
