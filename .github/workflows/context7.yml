@@ -1,0 +1,48 @@
+name: Check docs and sync Context7
+
+on:
+  pull_request:
+    paths: &docs
+      - 'docs/**'
+      - 'README.md'
+      - 'MAINTAINING.md'
+      - 'context7.json'
+      - 'scripts/check_docs.py'
+      - 'scripts/sync_context7.py'
+      - '.github/workflows/context7.yml'
+  push:
+    branches: [main]
+    paths: *docs
+  schedule:
+    - cron: '37 12 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate guides and example syntax
+        run: python3 scripts/check_docs.py
+      - name: Check public model availability and pricing fields
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/check_docs.py --live
+      - name: Request indexing for published documentation
+        if: >-
+          github.ref == 'refs/heads/main' && github.event.repository.private == false &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        env:
+          CONTEXT7_API_KEY: ${{ secrets.CONTEXT7_API_KEY }}
+        run: |
+          if [ -z "$CONTEXT7_API_KEY" ]; then
+            echo "::notice::No CONTEXT7_API_KEY. No submission or refresh requested."
+            echo "Set the write-enabled repository secret and run this workflow again." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 scripts/sync_context7.py
