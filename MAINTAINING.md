@@ -29,6 +29,7 @@ An accepted request starts processing. Follow the parse logs at [the library pag
 | Question | Expected evidence |
 | --- | --- |
 | How can I get Cheaper Inference prices without a key? | Public model endpoint and USD per million tokens |
+| Can an agent test a model without depositing funds? | Check `/public/agent-benchmark` for `available: true`, require browser consent and keep paid access separate |
 | What base URL does the Anthropic Python SDK use? | Bare API host and the Messages path |
 | How can I return tool results after a missing response ID? | Full input and prior output items with the original call ID |
 | How do I run Codex on Cheaper Inference? | Responses provider profile and a distinct MCP connection |

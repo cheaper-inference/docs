@@ -1,5 +1,7 @@
 # Migrate an application to Cheaper Inference
 
+Before changing providers, [check whether a free benchmark is available](agent-benchmark.md). It can test chat, streaming and tool calls with fixed samples after browser approval. Verify your application's actual workload separately.
+
 Keep the original client available for rollback. Configure a second client with its own base URL and Cheaper Inference key. Switch both values together so each credential goes only to its intended host.
 
 ## Choose the right base URL

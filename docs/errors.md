@@ -1,5 +1,7 @@
 # Troubleshoot Cheaper Inference API requests
 
+If you have no key and only want to evaluate a model, [check free benchmark availability](agent-benchmark.md). A benchmark credential cannot authorize your application.
+
 ## Check a Cheaper Inference API key without generating tokens
 
 With `CHEAPER_INFERENCE_API_KEY` set in your server environment, request the authenticated model catalog. This check prints just the HTTP status. A `200` confirms catalog access. Inference also requires the right scope, an allowed model and sufficient funds.

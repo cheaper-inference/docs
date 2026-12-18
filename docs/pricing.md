@@ -8,6 +8,8 @@ Use [the public model catalog](https://api.cheaperinference.com/public/models) t
 | `/public/models/{model_id}` | A single model object. Match the exact case of `id` and preserve any slashes. |
 | `/public/models?zdr=true` | The catalog and rates for zero data retention. Request ZDR separately when running inference. |
 
+To measure latency and actual charges for fixed samples, [check benchmark availability](agent-benchmark.md) after comparing prices. The catalog alone provides estimates.
+
 ## Get token rates with curl
 
 Fetch the advertised rates for one model. The example uses [gpt-5.4-mini](https://www.cheaperinference.com/models/gpt-5.4-mini). Replace it with a current catalog ID if needed.

@@ -2,11 +2,12 @@
 
 | Goal | Connection | Credential |
 | --- | --- | --- |
+| Check whether a model can be tested before a deposit | [Agent benchmark](agent-benchmark.md) | Check availability anonymously, then get browser approval |
 | Search documentation, compare model costs or inspect account usage | Streamable HTTP MCP at `https://api.cheaperinference.com/mcp` | Browser sign-in or a scoped key |
 | Run Codex, OpenCode or OpenClaw on Cheaper Inference | OpenAI-compatible provider at `https://api.cheaperinference.com/v1` | Inference API key |
 | Run Claude Code on Cheaper Inference | Anthropic-compatible provider at `https://api.cheaperinference.com` | Inference API key |
 
-You can use both connections. Adding MCP leaves the agent's model provider unchanged. Switching providers sends the agent's prompts and any code it includes to that provider and bills the configured wallet.
+You can use MCP alongside a model provider. Adding MCP leaves the agent's model provider unchanged. Switching providers sends the agent's prompts and any code it includes to that provider and bills the configured wallet.
 
 ## Connect the Cheaper Inference MCP server
 
@@ -32,6 +33,8 @@ Start a new session and try these prompts.
 > Use compare_model_cost to estimate 100,000 input tokens and 10,000 output tokens for gpt-5.4 and claude-sonnet-4.6. Leave account settings unchanged.
 
 If a tool is missing, check its [required scope](https://www.cheaperinference.com/docs#mcp-server). Any valid connection can use `get_started` and `search_docs`. Cost comparison needs `usage:read`. Balance and usage queries need `account:read`. Browser access expires after 30 days and can be revoked under **API keys**.
+
+After comparing costs, [check benchmark availability](agent-benchmark.md) before offering a live test. If available, use `start_free_benchmark` on the hosted server or `ci_connect` and `ci_benchmark` in the local integration. A user approves the benchmark in their browser. Leave provider settings unchanged.
 
 ## Prepare an inference key and choose a model
 

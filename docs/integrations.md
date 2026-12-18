@@ -1,6 +1,8 @@
 # Make a request with Cheaper Inference
 
-Use the [public pricing API](pricing.md) to explore models without an account. For generation, fund your wallet and create a key with **Run inference** in [API keys](https://www.cheaperinference.com/dashboard/keys). Set a spending limit for testing. Each generation example below makes one billable request.
+Use the [public pricing API](pricing.md) to explore models without an account. To try fixed sample requests first, [check free benchmark availability](agent-benchmark.md).
+
+For the examples below, fund your wallet and create a key with **Run inference** in [API keys](https://www.cheaperinference.com/dashboard/keys). Set a spending limit for testing. Each generation example below makes one billable request.
 
 ## Load a key for a local test
 

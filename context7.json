@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "Cheaper Inference",
-  "description": "Cheaper Inference provides OpenAI-compatible Chat Completions and Responses, Anthropic Messages, a public model pricing API and a hosted MCP server. Guides cover SDK migration, model availability, cost estimates, API errors and coding agent configuration.",
+  "description": "Cheaper Inference provides OpenAI-compatible Chat Completions and Responses, Anthropic Messages, a public model pricing API and a hosted MCP server. Guides cover SDK migration, model availability, cost estimates, free benchmark eligibility and browser approval, API errors and coding agent configuration.",
   "folders": [
     "docs"
   ]
