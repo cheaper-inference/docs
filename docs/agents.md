@@ -9,6 +9,20 @@
 
 You can use MCP alongside a model provider. Adding MCP leaves the agent's model provider unchanged. Switching providers sends the agent's prompts and any code it includes to that provider and bills the configured wallet.
 
+## Audit a project before switching providers
+
+Run this command from your application directory with Node.js and npm. Choose your coding agent when prompted. The [Reduce AI Costs skill](https://github.com/cheaper-inference/reduce-ai-costs) needs no Cheaper Inference account for an audit.
+
+```bash
+npx skills add cheaper-inference/reduce-ai-costs --skill reduce-ai-costs
+```
+
+Start a new agent session and ask for a read-only comparison.
+
+> Find the paid model calls in this project. Compare their prices with Cheaper Inference, flag any tool or streaming compatibility gaps and leave my configuration unchanged. Only estimate monthly savings if you have actual usage data.
+
+The audit reads local files and fetches the public price list. It sends no code or usage to Cheaper Inference. Your coding agent may share context with its own model provider. Use the [offline scan](https://github.com/cheaper-inference/reduce-ai-costs/blob/main/docs/agent-install.md#check-the-install) for a local inventory without pricing.
+
 ## Connect the Cheaper Inference MCP server
 
 In Codex CLI, register the remote server and authorize access in the browser.
