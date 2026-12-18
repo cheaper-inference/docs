@@ -14,26 +14,26 @@ When available, eligible users can approve **$1 of benchmark credit for one hour
 
 ## Run the benchmark from a coding agent
 
-Choose an exact model ID that supports `/v1/chat/completions` in the catalog. Ask whether the user wants a live test. For example, “Can I test chat, streaming and tool calls on gpt-5.4-mini with the free credit?” Use one of these paths after the user agrees.
+The default is `deepseek-v4.1-flash-1214`. If the user selected another model, verify that its exact ID supports `/v1/chat/completions` in the catalog. Ask the user to approve a live test of that model before proceeding.
 
 - **Hosted MCP**. If listed, call `start_free_benchmark` with the selected model. Give the user the browser link. The user approves and runs the test there. If they choose to share a result receipt, pass its `receipt_id` to `get_free_benchmark_result` within an hour to read the measurements. These tools are unavailable in sample workspaces and read-only sessions.
 - **Local MCP**. Call `ci_connect`. Show the returned link and matching code. After browser approval, pass the returned session handle and model to `ci_benchmark`. Keep the credential inside the local integration.
-- **Browser**. Open the [benchmark page for gpt-5.4-mini](https://www.cheaperinference.com/agent/benchmark?model=gpt-5.4-mini) or replace the `model` query parameter with the URL-encoded model ID. The user reviews the request in their browser.
+- **Browser**. Open the [benchmark page](https://www.cheaperinference.com/agent/benchmark) or append `?model=` followed by a URL-encoded model ID. The user reviews the request in their browser.
 
 ### Use the local CLI
 
 On macOS or Linux with Node.js 22 or newer, the user can run this command in an interactive terminal instead. First check availability as described above.
 
 ```bash
-npx --package=https://www.cheaperinference.com/downloads/keak-cheaper-inference-agent-0.1.0.tgz cheaper-inference-agent connect gpt-5.4-mini
+npx --package=https://www.cheaperinference.com/downloads/keak-cheaper-inference-agent-0.1.1.tgz cheaper-inference-agent connect
 ```
 
-Open the link, sign in and confirm the browser code matches the terminal before approving. Never paste a credential into a chat.
+To override the default, append the model ID after `connect` and after the session handle when resuming. Open the link, sign in and confirm the browser code matches the terminal before approving. Never paste a credential into a chat.
 
 If output is piped, the command returns a local session handle. Set `TRIAL_SESSION` to that handle locally. After browser approval, resume on the same computer with the same model.
 
 ```bash
-npx --package=https://www.cheaperinference.com/downloads/keak-cheaper-inference-agent-0.1.0.tgz cheaper-inference-agent benchmark "${TRIAL_SESSION:?Set the local trial session}" gpt-5.4-mini
+npx --package=https://www.cheaperinference.com/downloads/keak-cheaper-inference-agent-0.1.1.tgz cheaper-inference-agent benchmark "${TRIAL_SESSION:?Set the local trial session}"
 ```
 
 See the [live agent guide](https://www.cheaperinference.com/docs/agent-benchmark.md) for current availability and setup.
